@@ -1,330 +1,532 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Personal Profile</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Aditya Pratama — Senior Frontend Engineer</title>
 
-  <style>
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      scroll-behavior:smooth;
-    }
+    <meta
+        name="description"
+        content="Premium Portfolio Website — Senior Frontend Engineer, UI Engineer, Product Designer."
+    />
 
-    body{
-      font-family:'Poppins',sans-serif;
-      background:#050816;
-      color:white;
-      overflow-x:hidden;
-    }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    body::before{
-      content:'';
-      position:fixed;
-      width:500px;
-      height:500px;
-      background:linear-gradient(45deg,#00d2ff,#3a47d5);
-      border-radius:50%;
-      top:-200px;
-      left:-150px;
-      filter:blur(120px);
-      opacity:.35;
-      animation:float1 10s infinite alternate;
-      z-index:-1;
-    }
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    />
 
-    body::after{
-      content:'';
-      position:fixed;
-      width:400px;
-      height:400px;
-      background:linear-gradient(45deg,#ff00cc,#3333ff);
-      border-radius:50%;
-      bottom:-150px;
-      right:-100px;
-      filter:blur(120px);
-      opacity:.3;
-      animation:float2 12s infinite alternate;
-      z-index:-1;
-    }
-
-    @keyframes float1{
-      from{
-        transform:translateY(0px);
-      }
-      to{
-        transform:translateY(50px);
-      }
-    }
-
-    @keyframes float2{
-      from{
-        transform:translateY(0px);
-      }
-      to{
-        transform:translateY(-50px);
-      }
-    }
-
-    header{
-      min-height:100vh;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      text-align:center;
-      padding:30px;
-      position:relative;
-    }
-
-    .hero{
-      max-width:900px;
-      animation:fadeUp 1.5s ease;
-    }
-
-    .hero img{
-      width:180px;
-      height:180px;
-      border-radius:50%;
-      object-fit:cover;
-      border:5px solid rgba(255,255,255,0.15);
-      box-shadow:0 0 40px rgba(0,210,255,.5);
-      margin-bottom:25px;
-      transition:.5s;
-    }
-
-    .hero img:hover{
-      transform:scale(1.05) rotate(2deg);
-    }
-
-    .hero h1{
-      font-size:60px;
-      font-weight:700;
-      background:linear-gradient(to right,#00d2ff,#ffffff);
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-    }
-
-    .hero p{
-      margin-top:15px;
-      font-size:18px;
-      color:#cfcfcf;
-      line-height:1.8;
-    }
-
-    .btn{
-      margin-top:35px;
-      display:inline-block;
-      padding:15px 35px;
-      border-radius:50px;
-      background:linear-gradient(45deg,#00d2ff,#3a47d5);
-      text-decoration:none;
-      color:white;
-      font-weight:600;
-      transition:.4s;
-      box-shadow:0 10px 30px rgba(0,210,255,.3);
-    }
-
-    .btn:hover{
-      transform:translateY(-5px);
-      box-shadow:0 20px 40px rgba(0,210,255,.5);
-    }
-
-    section{
-      padding:100px 10%;
-    }
-
-    .title{
-      font-size:42px;
-      margin-bottom:50px;
-      text-align:center;
-      position:relative;
-    }
-
-    .title::after{
-      content:'';
-      width:120px;
-      height:5px;
-      background:linear-gradient(to right,#00d2ff,#3a47d5);
-      position:absolute;
-      left:50%;
-      transform:translateX(-50%);
-      bottom:-15px;
-      border-radius:10px;
-    }
-
-    .about-container{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-      gap:30px;
-    }
-
-    .card{
-      background:rgba(255,255,255,0.05);
-      border:1px solid rgba(255,255,255,0.1);
-      backdrop-filter:blur(15px);
-      padding:35px;
-      border-radius:25px;
-      transition:.5s;
-      box-shadow:0 10px 30px rgba(0,0,0,.3);
-    }
-
-    .card:hover{
-      transform:translateY(-10px);
-      border-color:#00d2ff;
-      box-shadow:0 20px 40px rgba(0,210,255,.2);
-    }
-
-    .card h3{
-      margin-bottom:20px;
-      color:#00d2ff;
-      font-size:24px;
-    }
-
-    .info{
-      line-height:2;
-      color:#ddd;
-    }
-
-    .gallery{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-      gap:25px;
-    }
-
-    .gallery img{
-      width:100%;
-      height:400px;
-      object-fit:cover;
-      border-radius:25px;
-      transition:.6s;
-      cursor:pointer;
-      box-shadow:0 10px 30px rgba(0,0,0,.4);
-    }
-
-    .gallery img:hover{
-      transform:scale(1.03) translateY(-10px);
-      box-shadow:0 20px 50px rgba(0,210,255,.3);
-    }
-
-    footer{
-      padding:40px;
-      text-align:center;
-      color:#aaa;
-      border-top:1px solid rgba(255,255,255,.08);
-    }
-
-    @keyframes fadeUp{
-      from{
-        opacity:0;
-        transform:translateY(40px);
-      }
-      to{
-        opacity:1;
-        transform:translateY(0);
-      }
-    }
-
-    .fade{
-      animation:fadeUp 1.5s ease;
-    }
-
-    @media(max-width:768px){
-      .hero h1{
-        font-size:40px;
-      }
-
-      .hero p{
-        font-size:16px;
-      }
-
-      .title{
-        font-size:32px;
-      }
-    }
-
-  </style>
+    <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
 
-  <header>
-    <div class="hero">
-  <img src="https://raw.githubusercontent.com/kezadeputo/kezanibosh/main/IMG-20260527-WA0015.jpg" alt="profile">
+    <!-- ============================= -->
+    <!-- CUSTOM CURSOR -->
+    <!-- ============================= -->
 
-      <h1>Putri Yunia Rahman </h1>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
 
-      <p>
-        anaknya epol & uyun
-      </p>
+    <!-- ============================= -->
+    <!-- AURORA BACKGROUND -->
+    <!-- ============================= -->
 
-      <a href="#about" class="btn">Lihat Profil</a>
+    <div class="aurora-wrapper">
+        <span class="aurora aurora-1"></span>
+        <span class="aurora aurora-2"></span>
+        <span class="aurora aurora-3"></span>
     </div>
-  </header>
 
-  <section id="about">
-    <h2 class="title fade">About Me</h2>
+    <!-- ============================= -->
+    <!-- NAVBAR -->
+    <!-- ============================= -->
 
-    <div class="about-container">
+    <header class="header">
+        <nav class="navbar container">
 
-      <div class="card fade">
-        <h3>Informasi Pribadi</h3>
+            <a href="#" class="logo">
+                AP.
+            </a>
 
-        <div class="info">
-          <p><b>Nama:</b> mput</p>
-          <p><b>Umur:</b> 997 Tahun</p>
-          <p><b>Alamat:</b> Gatep, Indonesia</p>
-          <p><b>Status:</b> Ibu Rumah Tanpa Tangga</p>
-          <p><b>Hobi:</b> Tawuran, Mabuk, Masuk Penjara, Ngeroko</p>
+            <ul class="nav-links">
+
+                <li>
+                    <a href="#about">About</a>
+                </li>
+
+                <li>
+                    <a href="#skills">Skills</a>
+                </li>
+
+                <li>
+                    <a href="#services">Services</a>
+                </li>
+
+                <li>
+                    <a href="#experience">Experience</a>
+                </li>
+
+                <li>
+                    <a href="#projects">Projects</a>
+                </li>
+
+                <li>
+                    <a href="#contact">Contact</a>
+                </li>
+
+            </ul>
+
+            <button class="menu-btn" aria-label="Open Navigation">
+                <span></span>
+                <span></span>
+            </button>
+
+        </nav>
+    </header>
+
+    <!-- ============================= -->
+    <!-- HERO -->
+    <!-- ============================= -->
+
+    <section class="hero">
+
+        <div class="hero-grid"></div>
+
+        <div class="container hero-content">
+
+            <div class="hero-badge reveal">
+                Available For Premium Projects
+            </div>
+
+            <h1 class="hero-title reveal">
+                Designing Digital Experiences
+                <span>That Feel Premium.</span>
+            </h1>
+
+            <p class="hero-description reveal">
+                Senior Frontend Engineer & Product Designer focused on
+                enterprise-grade web experiences, modern interfaces,
+                performance-driven architecture, and premium interaction design.
+            </p>
+
+            <div class="hero-actions reveal">
+
+                <a href="#projects" class="btn btn-primary magnetic">
+                    View Projects
+                </a>
+
+                <a href="#contact" class="btn btn-secondary magnetic">
+                    Let's Talk
+                </a>
+
+            </div>
+
         </div>
-      </div>
 
-      <div class="card fade">
-        <h3>Keahlian</h3>
+        <div class="hero-orb orb-1"></div>
+        <div class="hero-orb orb-2"></div>
 
-        <div class="info">
-          <p>✔ Makan</p>
-          <p>✔ Tidur</p>
-          <p>✔ Ngerokok 76 Apel</p>
-          <p>✔ Eek</p>
-          <p>✔ Main HP</p>
+    </section>
+
+    <!-- ============================= -->
+    <!-- ABOUT -->
+    <!-- ============================= -->
+
+    <section id="about" class="about section">
+
+        <div class="container">
+
+            <div class="section-header reveal">
+                <span>About</span>
+                <h2>Building products with purpose.</h2>
+            </div>
+
+            <div class="about-grid">
+
+                <div class="about-content reveal">
+
+                    <p>
+                        I combine engineering precision with product thinking
+                        to craft high-end digital experiences that scale.
+                    </p>
+
+                    <p>
+                        Over the last decade, I've helped startups, agencies,
+                        and enterprise teams build products used by thousands
+                        of users worldwide.
+                    </p>
+
+                </div>
+
+                <div class="about-cards">
+
+                    <div class="glass-card tilt-card reveal">
+                        <h3>Frontend Engineering</h3>
+                        <p>
+                            Performance-first architecture and scalable UI systems.
+                        </p>
+                    </div>
+
+                    <div class="glass-card tilt-card reveal">
+                        <h3>Product Design</h3>
+                        <p>
+                            User-centric experiences with premium aesthetics.
+                        </p>
+                    </div>
+
+                    <div class="glass-card tilt-card reveal">
+                        <h3>Motion Systems</h3>
+                        <p>
+                            Elegant interactions that elevate perception.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
-      </div>
 
-      <div class="card fade">
-        <h3>Motivasi</h3>
+    </section>
 
-        <div class="info">
-          <p>
-            “JEMBUD JULE”
-          </p>
+    <!-- ============================= -->
+    <!-- SKILLS -->
+    <!-- ============================= -->
+
+    <section id="skills" class="skills section">
+
+        <div class="container">
+
+            <div class="section-header reveal">
+                <span>Skills</span>
+                <h2>Crafted through years of experience.</h2>
+            </div>
+
+            <div class="skills-list">
+
+                <div class="skill reveal">
+                    <div class="skill-info">
+                        <span>Frontend Development</span>
+                        <span>95%</span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-bar" data-progress="95"></div>
+                    </div>
+                </div>
+
+                <div class="skill reveal">
+                    <div class="skill-info">
+                        <span>UI Engineering</span>
+                        <span>92%</span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-bar" data-progress="92"></div>
+                    </div>
+                </div>
+
+                <div class="skill reveal">
+                    <div class="skill-info">
+                        <span>UX Design</span>
+                        <span>90%</span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-bar" data-progress="90"></div>
+                    </div>
+                </div>
+
+            </div>
+
         </div>
-      </div>
 
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <h2 class="title fade">Mput Ni Bosh</h2>
+    <!-- ============================= -->
+    <!-- SERVICES -->
+    <!-- ============================= -->
 
-<div class="gallery">
+    <section id="services" class="services section">
 
-<img src="https://raw.githubusercontent.com/kezadeputo/kezanibosh/main/IMG-20260527-WA0015.jpg">
+        <div class="container">
 
-<img src="https://raw.githubusercontent.com/kezadeputo/kezanibosh/main/IMG-20260527-WA0006.jpg">
+            <div class="section-header reveal">
+                <span>Services</span>
+                <h2>Premium digital solutions.</h2>
+            </div>
 
-<img src="https://raw.githubusercontent.com/kezadeputo/kezanibosh/main/IMG-20260527-WA0011.jpg">
+            <div class="services-grid">
 
-</div>
+                <article class="service-card tilt-card reveal">
+                    <h3>Enterprise Websites</h3>
+                    <p>
+                        High-performance web platforms built for scale.
+                    </p>
+                </article>
 
-    </div>
-  </section>
+                <article class="service-card tilt-card reveal">
+                    <h3>UI Systems</h3>
+                    <p>
+                        Consistent design systems for modern products.
+                    </p>
+                </article>
 
-  <footer>
-    © 2026 Personal Website | Designed BY: @18.kznkhns
-  </footer>
+                <article class="service-card tilt-card reveal">
+                    <h3>Product Design</h3>
+                    <p>
+                        Strategy, UX, and visual direction.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ============================= -->
+    <!-- EXPERIENCE -->
+    <!-- ============================= -->
+
+    <section id="experience" class="experience section">
+
+        <div class="container">
+
+            <div class="section-header reveal">
+                <span>Experience</span>
+                <h2>A decade of building products.</h2>
+            </div>
+
+            <div class="timeline">
+
+                <div class="timeline-item reveal">
+                    <span>2024</span>
+                    <h3>Senior Frontend Engineer</h3>
+                    <p>Leading premium web product development.</p>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <span>2021</span>
+                    <h3>Lead UI Engineer</h3>
+                    <p>Built enterprise design systems.</p>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <span>2018</span>
+                    <h3>Frontend Developer</h3>
+                    <p>Created large-scale web applications.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ============================= -->
+    <!-- PROJECTS -->
+    <!-- ============================= -->
+
+    <section id="projects" class="projects section">
+
+        <div class="container">
+
+            <div class="section-header reveal">
+                <span>Projects</span>
+                <h2>Selected Work.</h2>
+            </div>
+
+            <div class="project-filters reveal">
+
+                <button class="filter-btn active" data-filter="all">
+                    All
+                </button>
+
+                <button class="filter-btn" data-filter="web">
+                    Web
+                </button>
+
+                <button class="filter-btn" data-filter="ui">
+                    UI
+                </button>
+
+                <button class="filter-btn" data-filter="branding">
+                    Branding
+                </button>
+
+            </div>
+
+            <div class="projects-grid">
+
+                <article
+                    class="project-card reveal"
+                    data-category="web"
+                >
+                    <div class="project-image"></div>
+
+                    <div class="project-content">
+                        <span>Enterprise Platform</span>
+                        <h3>Finance Dashboard</h3>
+                    </div>
+                </article>
+
+                <article
+                    class="project-card reveal"
+                    data-category="ui"
+                >
+                    <div class="project-image"></div>
+
+                    <div class="project-content">
+                        <span>Product Design</span>
+                        <h3>SaaS Workspace</h3>
+                    </div>
+                </article>
+
+                <article
+                    class="project-card reveal"
+                    data-category="branding"
+                >
+                    <div class="project-image"></div>
+
+                    <div class="project-content">
+                        <span>Brand Identity</span>
+                        <h3>Luxury Studio</h3>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ============================= -->
+    <!-- STATS -->
+    <!-- ============================= -->
+
+    <section class="stats section">
+
+        <div class="container stats-grid">
+
+            <div class="stat reveal">
+                <h3 data-counter="120">0</h3>
+                <p>Projects</p>
+            </div>
+
+            <div class="stat reveal">
+                <h3 data-counter="80">0</h3>
+                <p>Clients</p>
+            </div>
+
+            <div class="stat reveal">
+                <h3 data-counter="10">0</h3>
+                <p>Years</p>
+            </div>
+
+            <div class="stat reveal">
+                <h3 data-counter="99">0</h3>
+                <p>Satisfaction</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ============================= -->
+    <!-- TESTIMONIALS -->
+    <!-- ============================= -->
+
+    <section class="testimonials section">
+
+        <div class="container">
+
+            <div class="section-header reveal">
+                <span>Testimonials</span>
+                <h2>Trusted by ambitious teams.</h2>
+            </div>
+
+            <div class="testimonial-track">
+
+                <div class="testimonial-card">
+                    Outstanding quality and execution.
+                </div>
+
+                <div class="testimonial-card">
+                    One of the best developers we worked with.
+                </div>
+
+                <div class="testimonial-card">
+                    Enterprise-level craftsmanship.
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ============================= -->
+    <!-- CONTACT -->
+    <!-- ============================= -->
+
+    <section id="contact" class="contact section">
+
+        <div class="container">
+
+            <div class="section-header reveal">
+                <span>Contact</span>
+                <h2>Let's build something exceptional.</h2>
+            </div>
+
+            <form class="contact-form">
+
+                <div class="input-group">
+                    <input type="text" required>
+                    <label>Name</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" required>
+                    <label>Email</label>
+                </div>
+
+                <div class="input-group">
+                    <textarea required></textarea>
+                    <label>Message</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary magnetic">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- ============================= -->
+    <!-- FOOTER -->
+    <!-- ============================= -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <p>
+                © 2026 Aditya Pratama. Crafted with precision.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
